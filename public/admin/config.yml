@@ -16,7 +16,7 @@ backend:
 
 site_url: https://csopnasavrky.cz
 display_url: https://csopnasavrky.cz
-logo_url: /logo-ruka.png
+logo_url: /ruka.png
 
 media_folder: src/assets/uploads
 public_folder: ../../assets/uploads

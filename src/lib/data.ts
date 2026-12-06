@@ -45,3 +45,14 @@ export async function getAkce() {
   const past = all.filter((e) => konec(e) < today).sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf());
   return { upcoming, past };
 }
+
+/** Co se u nás obvykle děje v jednotlivých obdobích. TODO: zařazení ověřit s výborem ZO. */
+export const seasons = [
+  { name: "Jaro", when: "Na jaře", icon: "flower-tulip", items: ["Ukliďme Česko v okolí Nasavrk", "Ptačí neděle ke Dni Země", "Místní kolo Zlatého listu", "Výsadba stromků"] },
+  { name: "Léto", when: "V létě", icon: "sun", items: ["Kosení chráněných luk", "Údržba naučných stezek", "Výlet pro členy"] },
+  { name: "Podzim", when: "Na podzim", icon: "leaf", items: ["Úklid biomasy v PR Hluboký", "Stahování klestu", "Komentované vycházky"] },
+  { name: "Zima", when: "V zimě", icon: "snowflake", items: ["Cyklus přednášek pro veřejnost", "Čištění ptačích budek"] },
+];
+
+/** Období podle dnešního data: březen až květen jaro, ..., prosinec až únor zima. */
+export const currentSeason = () => seasons[Math.floor(((Number(todayIso().slice(5, 7)) + 9) % 12) / 3)];

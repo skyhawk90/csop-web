@@ -12,10 +12,10 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { page } = Astro.props;
 ---
 <Base title={page.currentPage > 1 ? `Aktuality, strana ${page.currentPage}` : "Aktuality"} description="Novinky a ohlédnutí za akcemi ZO ČSOP Nasavrky.">
-  <PageHead eyebrow="Novinky" title="Aktuality" lead="Co se u nás děje a jak dopadly brigády a akce." />
+  <PageHead title="Aktuality" lead="Co se u nás děje a jak dopadly brigády a akce." />
   <section class="wrap page-body">
     {page.data.length > 0 ? (
-      <div class="cards">{page.data.map((a) => <NewsCard entry={a} />)}</div>
+      <div class="cards">{page.data.map((a) => <NewsCard entry={a} heading="h2" />)}</div>
     ) : (
       <p class="empty">Zatím tu nic není.</p>
     )}

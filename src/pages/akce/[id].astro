@@ -17,7 +17,8 @@ const { Content } = await render(entry);
 const past = isoDate(datum_do ?? datum) < todayIso();
 ---
 <Base title={title} description={perex} image={obrazek}>
-  <PageHead eyebrow={past ? "Proběhlá akce" : "Akce"} title={title} back={{ href: "/akce/", label: "Všechny akce" }}>
+  <PageHead title={title} back={{ href: "/akce/", label: "Všechny akce" }}>
+    {past && <p class="page-head__date">Tato akce už proběhla.</p>}
     <dl class="facts-row">
       <div><dt><Icon name="calendar-blank" />Kdy</dt><dd>{!datum_do && `${weekday(datum)}, `}{formatRange(datum, datum_do)}</dd></div>
       {cas && <div><dt><Icon name="clock" />Začátek</dt><dd>{cas}</dd></div>}

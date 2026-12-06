@@ -69,7 +69,7 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--font-display); margin: 0; letter-spacing: -0.02em; line-height: 1.08; }
-p { margin: 0; }
+p { margin: 0; text-wrap: pretty; }
 
 .wrap { width: min(100% - 32px, 1240px); margin-inline: auto; }
 
@@ -121,8 +121,7 @@ p { margin: 0; }
 .nav.is-scrolled { border-bottom-color: var(--line); }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand__mark { width: 40px; height: 44px; overflow: hidden; flex: none; }
-.brand__mark img { width: 120px; max-width: none; height: 44px; object-fit: cover; object-position: left center; }
+.brand__mark { width: auto; height: 44px; flex: none; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand__text strong { font-family: var(--font-display); font-size: 1.1rem; font-weight: 750; }
 .brand__text small { font-size: 0.8rem; color: var(--ink-soft); }
@@ -151,7 +150,7 @@ p { margin: 0; }
   }
   .nav__links.is-open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
   .nav__links a:not(.btn) { padding: 12px 14px; font-size: 1.1rem; }
-  .nav__links .btn { margin: 10px 0 0; justify-content: center; }
+  .nav__links .btn { margin: 10px 0 0; min-height: 44px; justify-content: center; }
 }
 
 /* Hero */
@@ -165,18 +164,18 @@ p { margin: 0; }
 }
 .hero__lead { margin-top: 24px; font-size: 1.2rem; color: var(--ink-soft); max-width: 34ch; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-.hero__media { position: relative; padding-bottom: 12%; }
+.hero__media { position: relative; padding-bottom: 20%; } /* malá fotka nesmí zakrýt dobrovolníky */
 .hero__img { border-radius: var(--radius); object-fit: cover; box-shadow: var(--shadow); }
 .hero__img--main { width: 100%; aspect-ratio: 4 / 3.2; }
 .hero__img--inset {
-  position: absolute; left: -9%; bottom: 0; width: 44%; aspect-ratio: 1;
+  position: absolute; left: -9%; bottom: 0; width: 34%; aspect-ratio: 1;
   border: 6px solid var(--bg);
 }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
   .hero__title { max-width: 14ch; }
-  .hero__img--inset { left: auto; right: -2%; width: 38%; }
+  .hero__img--inset { left: auto; right: -2%; width: 34%; }
 }
 
 /* Vstupní animace hero */
@@ -208,10 +207,6 @@ p { margin: 0; }
 /* Sekce */
 .section { padding-block: clamp(64px, 9vw, 120px); }
 .section--tint { background: var(--surface); }
-.eyebrow {
-  font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em;
-  color: var(--leaf-deep); margin-bottom: 14px;
-}
 .h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); font-weight: 700; max-width: 18ch; }
 .lead { margin-top: 18px; font-size: 1.15rem; color: var(--ink-soft); max-width: 60ch; }
 
@@ -229,7 +224,7 @@ p { margin: 0; }
 .tile--forest { grid-area: forest; }
 .tile--mow { grid-area: mow; }
 .tile--birds { grid-area: birds; }
-.tile--birds img { object-position: center 25%; }
+.tile--birds img { object-position: center bottom; } /* sýkora v ruce zůstane nad textem */
 .tile--trail { grid-area: trail; }
 .tile--solid { grid-area: solid; }
 .tile--edu { grid-area: edu; }
@@ -248,6 +243,7 @@ p { margin: 0; }
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgb(12 22 16 / 0) 35%, rgb(12 22 16 / 0.82) 100%);
 }
+.tile--birds::after { background: linear-gradient(180deg, rgb(12 22 16 / 0) 45%, rgb(12 22 16 / 0.8) 74%, rgb(12 22 16 / 0.94) 84%); }
 .tile:hover img { transform: scale(1.045); }
 .tile__body { padding: 24px; }
 .tile h3 { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
@@ -278,6 +274,7 @@ p { margin: 0; }
     grid-template-areas: "forest" "mow" "birds" "trail" "solid" "edu";
   }
   .tile--solid { min-height: 240px; }
+  .tile--birds img { height: calc(100% - 40px); } /* fotka výš, text pod ptáčkem */
 }
 
 /* Roční období */
@@ -290,9 +287,9 @@ p { margin: 0; }
 .season + .season { padding-left: 28px; border-left: 1px solid var(--line); }
 .season > .ico { width: 1.75rem; height: 1.75rem; color: var(--leaf-deep); }
 .season h3 { font-size: 1.75rem; margin: 14px 0 14px; }
-.season ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.season li { color: var(--ink-soft); line-height: 1.4; padding-left: 16px; position: relative; }
-.season li::before {
+.dashes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.dashes li { color: var(--ink-soft); line-height: 1.4; padding-left: 16px; position: relative; }
+.dashes li::before {
   content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 2px; background: var(--leaf);
 }
 @media (max-width: 900px) {
@@ -430,7 +427,7 @@ p { margin: 0; }
    Obsahové stránky (Astro): akce, aktuality, galerie
    ===================================================================== */
 
-.nav__links a[aria-current="page"] { color: var(--ink); background: var(--surface); }
+.nav__links a[aria-current] { color: var(--ink); background: var(--surface); }
 .lead a, .empty a, .prose a { color: var(--leaf-deep); text-underline-offset: 3px; }
 .h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); font-weight: 700; }
 .h3--spaced { margin-top: 72px; }
@@ -448,6 +445,9 @@ p { margin: 0; }
 .back:hover { color: var(--ink); }
 .page-body { padding-bottom: clamp(64px, 9vw, 120px); }
 .empty { color: var(--ink-soft); padding: 28px 0; border-top: 1px solid var(--line); margin-top: 24px; }
+.empty__title { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; font-size: 1.15rem; }
+.empty__title .ico { color: var(--leaf-deep); }
+.empty .dashes { margin-block: 14px 20px; }
 
 /* Úvod: nejbližší akce + aktuality */
 .section--news { padding-top: 0; }
@@ -505,7 +505,7 @@ p { margin: 0; }
 .card:hover .card__img, .album:hover .album__img { filter: brightness(1.05) saturate(1.05); }
 .card__body, .album__body { padding-top: 16px; }
 .card__date { font-size: 0.9rem; color: var(--ink-soft); font-weight: 500; }
-.card h3, .album h3 { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
+.card__title { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
 .card p { margin-top: 8px; color: var(--ink-soft); }
 .album p { margin-top: 4px; color: var(--ink-soft); font-size: 0.95rem; }
 .card__link { text-decoration: none; }

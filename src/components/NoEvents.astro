@@ -1,0 +1,11 @@
+---
+// Zobrazí se místo seznamu akcí, když není vypsaný žádný termín
+import Icon from "./Icon.astro";
+import { currentSeason } from "../lib/data";
+const season = currentSeason();
+---
+<div class="empty">
+  <p class="empty__title"><Icon name={season.icon} />{season.when} obvykle pořádáme</p>
+  <ul class="dashes">{season.items.map((item) => <li>{item}</li>)}</ul>
+  <p>Přesné termíny právě chystáme. Sledujte naši <a href="https://www.facebook.com/groups/123528801000229" target="_blank" rel="noopener">facebookovou skupinu</a>.</p>
+</div>

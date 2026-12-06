@@ -32,7 +32,7 @@ const album = galerie ? await getEntry(galerie) : undefined;
     <div class="prose"><Content /></div>
     {album && (
       <section class="article__gallery">
-        <h2 class="h3">Fotky z akce</h2>
+        <h2 class="h3">Fotky</h2>
         <PhotoGrid fotky={album.data.fotky} title={album.data.title} limit={12} />
         <a class="link-arrow" href={`/galerie/${album.id}/`}><Icon name="images" />Celé album ({album.data.fotky.length}) <Icon name="arrow-right" /></a>
       </section>

@@ -2,9 +2,10 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import EventItem from "../components/EventItem.astro";
+import NoEvents from "../components/NoEvents.astro";
 import NewsCard from "../components/NewsCard.astro";
 import { Image } from "astro:assets";
-import { getAkce, getAktuality } from "../lib/data";
+import { getAkce, getAktuality, seasons } from "../lib/data";
 import edukace from "../assets/img/edukace.jpg";
 import hero_koseni from "../assets/img/hero-koseni.jpg";
 import koseni from "../assets/img/koseni.jpg";
@@ -39,7 +40,7 @@ const aktuality = await getAktuality();
       <div class="hero__media">
         <Image class="hero__img hero__img--main" src={img.hero_koseni} loading="eager" fetchpriority="high" widths={[640, 1024]} sizes="(max-width: 860px) 100vw, 46vw"
              alt="Dobrovolníci s hráběmi a náručí posečené trávy na louce u lesa" />
-        <Image class="hero__img hero__img--inset" src={img.kvetiny} loading="lazy" widths={[400, 800]} sizes="(max-width: 860px) 38vw, 20vw"
+        <Image class="hero__img hero__img--inset" src={img.kvetiny} loading="lazy" quality={65} widths={[400, 800]} sizes="(max-width: 860px) 60vw, 28vw"
              alt="Orsej a prvosenky připravené k poznávání rostlin na soutěži Zlatý list" />
       </div>
     </section>
@@ -66,7 +67,7 @@ const aktuality = await getAktuality();
           {upcoming.length > 0 ? (
             <ol class="events">{upcoming.slice(0, 3).map((e) => <EventItem entry={e} />)}</ol>
           ) : (
-            <p class="empty reveal">Termíny dalších akcí právě chystáme. Sledujte naši <a href="https://www.facebook.com/groups/123528801000229" target="_blank" rel="noopener">facebookovou skupinu</a>.</p>
+            <NoEvents />
           )}
         </div>
         {aktuality.length > 0 && (
@@ -84,33 +85,32 @@ const aktuality = await getAktuality();
     {/* ČINNOST */}
     <section class="section" id="cinnost">
       <div class="wrap">
-        <p class="eyebrow">Naše činnost</p>
         <h2 class="h2 reveal">Práce v terénu i&nbsp;s&nbsp;lidmi</h2>
 
         <div class="bento">
           <article class="tile tile--forest reveal">
-            <Image src={img.obnova_lesu} alt="Kontrola výsadby mladých smrků a borovic na lesní pasece" loading="lazy" />
+            <Image src={img.obnova_lesu} alt="Kontrola výsadby mladých smrků a borovic na lesní pasece" loading="lazy" quality={65} widths={[480, 768, 1024]} sizes="(max-width: 600px) 120vw, 960px" />
             <div class="tile__body">
               <h3>Obnova lesů</h3>
               <p>S Lesy ČR sázíme stromky, stahujeme klest a stavíme oplocenky proti okusu.</p>
             </div>
           </article>
           <article class="tile tile--mow reveal">
-            <Image src={img.koseni} alt="Křovinořezy na posečené podzimní stráni" loading="lazy" />
+            <Image src={img.koseni} alt="Křovinořezy na posečené podzimní stráni" loading="lazy" quality={65} widths={[480, 768, 1024]} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 520px" />
             <div class="tile__body">
               <h3>Kosení luk</h3>
               <p>Udržujeme chráněná území pro vzácné rostliny a živočichy.</p>
             </div>
           </article>
           <article class="tile tile--birds reveal">
-            <Image src={img.ptaci_nedele} alt="Ornitolog ukazuje dětem sýkoru koňadru při kroužkování" loading="lazy" />
+            <Image src={img.ptaci_nedele} alt="Ornitolog ukazuje dětem sýkoru koňadru při kroužkování" loading="lazy" quality={65} widths={[480, 768, 1024]} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 520px" />
             <div class="tile__body">
               <h3>Ptačí neděle</h3>
               <p>Kroužkování ptáků u rybníka Hluboký, každé jaro od roku 2009.</p>
             </div>
           </article>
           <article class="tile tile--trail reveal">
-            <Image src={img.naucne_stezky} alt="Dřevěná informační tabule v přírodní rezervaci Vápenice" loading="lazy" />
+            <Image src={img.naucne_stezky} alt="Dřevěná informační tabule v přírodní rezervaci Vápenice" loading="lazy" quality={65} widths={[480, 768, 1024]} sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 520px" />
             <div class="tile__body">
               <h3>Naučné stezky</h3>
               <p>Tabule pro CHKO i geopark Železné hory.</p>
@@ -124,7 +124,7 @@ const aktuality = await getAktuality();
             </div>
           </article>
           <article class="tile tile--edu reveal">
-            <Image src={img.edukace} alt="Skupina dětí a dospělých při večerní vycházce za výry" loading="lazy" />
+            <Image src={img.edukace} alt="Skupina dětí a dospělých při večerní vycházce za výry" loading="lazy" quality={65} widths={[480, 768, 1024]} sizes="(max-width: 960px) 100vw, 450px" />
             <div class="tile__body">
               <h3>Přednášky a vycházky</h3>
               <p>Zimní cyklus přednášek od roku 1998 a komentované vycházky pro veřejnost.</p>
@@ -140,44 +140,14 @@ const aktuality = await getAktuality();
         <h2 class="h2 reveal">Náš rok v&nbsp;přírodě</h2>
         <p class="lead reveal">Akce se opakují každý rok. Přesné termíny najdete v&nbsp;<a href="/akce/">kalendáři akcí</a> a ve facebookové skupině.</p>
 
-        {/* TODO: zařazení akcí do ročních období ověřit s výborem ZO */}
         <ol class="seasons">
-          <li class="season reveal">
-            <Icon name="flower-tulip" />
-            <h3>Jaro</h3>
-            <ul>
-              <li>Ukliďme Česko v okolí Nasavrk</li>
-              <li>Ptačí neděle ke Dni Země</li>
-              <li>Místní kolo Zlatého listu</li>
-              <li>Výsadba stromků</li>
-            </ul>
-          </li>
-          <li class="season reveal">
-            <Icon name="sun" />
-            <h3>Léto</h3>
-            <ul>
-              <li>Kosení chráněných luk</li>
-              <li>Údržba naučných stezek</li>
-              <li>Výlet pro členy</li>
-            </ul>
-          </li>
-          <li class="season reveal">
-            <Icon name="leaf" />
-            <h3>Podzim</h3>
-            <ul>
-              <li>Úklid biomasy v PR Hluboký</li>
-              <li>Stahování klestu</li>
-              <li>Komentované vycházky</li>
-            </ul>
-          </li>
-          <li class="season reveal">
-            <Icon name="snowflake" />
-            <h3>Zima</h3>
-            <ul>
-              <li>Cyklus přednášek pro veřejnost</li>
-              <li>Čištění ptačích budek</li>
-            </ul>
-          </li>
+          {seasons.map((s) => (
+            <li class="season reveal">
+              <Icon name={s.icon} />
+              <h3>{s.name}</h3>
+              <ul class="dashes">{s.items.map((item) => <li>{item}</li>)}</ul>
+            </li>
+          ))}
         </ol>
 
         <a class="link-arrow" href="https://www.facebook.com/groups/123528801000229" target="_blank" rel="noopener">
@@ -192,7 +162,7 @@ const aktuality = await getAktuality();
     <section class="section" id="o-nas">
       <div class="wrap about">
         <figure class="about__media reveal">
-          <Image src={img.o_nas} alt="Malé dítě v modré bundě a žlutých holínkách pomáhá tahat větev na brigádě" loading="lazy" />
+          <Image src={img.o_nas} alt="Malé dítě v modré bundě a žlutých holínkách pomáhá tahat větev na brigádě" loading="lazy" quality={65} widths={[400, 574]} sizes="(max-width: 860px) 420px, 480px" />
         </figure>
         <div class="about__copy">
           <h2 class="h2 reveal">Od roku 1990 v&nbsp;Nasavrkách</h2>
@@ -217,12 +187,12 @@ const aktuality = await getAktuality();
       <div class="wrap">
         <h2 class="h2 reveal">Výbor organizace</h2>
         <ul class="team">
-          <li class="person reveal"><Image src={img.tym_morch} alt="" loading="lazy" /><h3>Milan Morch</h3><p>předseda</p></li>
-          <li class="person reveal"><Image src={img.tym_kohoutek} alt="" loading="lazy" /><h3>Aleš Kohoutek</h3><p>jednatel</p></li>
-          <li class="person reveal"><Image src={img.tym_hampl} alt="" loading="lazy" /><h3>Martin Hampl</h3><p>předseda revizní komise</p></li>
-          <li class="person reveal"><Image src={img.tym_smrcek} alt="" loading="lazy" /><h3>Robin Smrček</h3><p>člen výboru</p></li>
-          <li class="person reveal"><Image src={img.tym_bocek} alt="" loading="lazy" /><h3>Karel Boček</h3><p>člen výboru</p></li>
-          <li class="person reveal"><Image src={img.tym_dvorakova} alt="" loading="lazy" /><h3>Lenka Dvořáková</h3><p>hospodářka</p></li>
+          <li class="person reveal"><Image src={img.tym_morch} alt="" loading="lazy" quality={65} widths={[240, 480]} sizes="(max-width: 560px) 50vw, (max-width: 1000px) 33vw, 190px" /><h3>Milan Morch</h3><p>předseda</p></li>
+          <li class="person reveal"><Image src={img.tym_kohoutek} alt="" loading="lazy" quality={65} widths={[240, 480]} sizes="(max-width: 560px) 50vw, (max-width: 1000px) 33vw, 190px" /><h3>Aleš Kohoutek</h3><p>jednatel</p></li>
+          <li class="person reveal"><Image src={img.tym_hampl} alt="" loading="lazy" quality={65} widths={[240, 480]} sizes="(max-width: 560px) 50vw, (max-width: 1000px) 33vw, 190px" /><h3>Martin Hampl</h3><p>předseda revizní komise</p></li>
+          <li class="person reveal"><Image src={img.tym_smrcek} alt="" loading="lazy" quality={65} widths={[240, 480]} sizes="(max-width: 560px) 50vw, (max-width: 1000px) 33vw, 190px" /><h3>Robin Smrček</h3><p>člen výboru</p></li>
+          <li class="person reveal"><Image src={img.tym_bocek} alt="" loading="lazy" quality={65} widths={[240, 480]} sizes="(max-width: 560px) 50vw, (max-width: 1000px) 33vw, 190px" /><h3>Karel Boček</h3><p>člen výboru</p></li>
+          <li class="person reveal"><Image src={img.tym_dvorakova} alt="" loading="lazy" quality={65} widths={[240, 480]} sizes="(max-width: 560px) 50vw, (max-width: 1000px) 33vw, 190px" /><h3>Lenka Dvořáková</h3><p>hospodářka</p></li>
         </ul>
       </div>
     </section>
@@ -232,12 +202,12 @@ const aktuality = await getAktuality();
       <div class="wrap">
         <div class="join reveal">
           <div class="join__copy">
-            <h2 class="h2">Přidej se k&nbsp;nám</h2>
-            <p>Nemusíš být odborník. Stačí chuť přiložit ruku k dílu na brigádě nebo přijít na akci s dětmi.</p>
+            <h2 class="h2">Přidejte se k&nbsp;nám</h2>
+            <p>Nemusíte být odborník. Stačí chuť přiložit ruku k dílu na brigádě nebo přijít na akci s dětmi.</p>
             <ul class="join__list">
-              <li><Icon name="hand-heart" />Zapojíš se do ochrany svého okolí</li>
-              <li><Icon name="binoculars" />Poznáš přírodu kolem sebe do hloubky</li>
-              <li><Icon name="users-three" />Potkáš skvělé lidi všech generací</li>
+              <li><Icon name="hand-heart" />Zapojíte se do ochrany svého okolí</li>
+              <li><Icon name="binoculars" />Poznáte přírodu kolem sebe do hloubky</li>
+              <li><Icon name="users-three" />Potkáte skvělé lidi všech generací</li>
             </ul>
           </div>
           <address class="contact">
